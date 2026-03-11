@@ -1,0 +1,190 @@
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department details?
+	What are the relationships between the employee and department tables?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Is there a linking table between employees and departments?
+	What are the relationships between the employees and departments tables?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: What tables are available that may link employees to departments?
+	What are the relationships between the available tables?
+
+
+
+***************************************************************
+
+User Question : List all departments and the employees working in them, including departments that currently have no employees.
+
+Sub Queries
+: What is the structure of the departments table?
+	How are employees associated with departments?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department names?
+	Which table contains department budgets?
+	How are the employee and department tables related?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Is there a table that connects employees to departments?
+	What are the relationships between the employees and departments?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: What are the available tables in the database?
+	How are employees related to departments in the database?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department details?
+	What are the relationships between employees and departments?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department details?
+	What columns in the employee table relate to the department table?
+
+
+
+***************************************************************
+
+User Question : How are employees related to departments?
+
+Sub Queries
+: Is there a linking table that connects employees and departments?
+	What are the relationships between the tables involved?
+
+
+
+***************************************************************
+
+User Question : How are employees related to departments?
+
+Sub Queries
+: What other tables exist that might link employees and departments?
+	Can I see a list of all tables in the database?
+
+
+
+***************************************************************
+
+User Question : List all departments and the employees working in them, including departments that currently have no employees.
+
+Sub Queries
+: What is the correct column in the employees table to link to departments?
+	Is there a linking table that connects employees and departments?
+
+
+
+***************************************************************
+
+User Question : List all departments and the employees working in them, including departments that currently have no employees.
+
+Sub Queries
+: What are the available tables in the database?
+	Can I see the relationships between all tables?
+
+
+
+***************************************************************
+
+User Question : show all rows from employee table
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : What tables are available in the database?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : List all employees with their roles and the names of their managers.
+
+Sub Queries
+: Is there a column in the employees table that indicates the manager for each employee?
+	Is there a separate table that contains manager information?
+
+
+
+***************************************************************
+
+User Question : Is there a departments table or any other table that links employees to their managers?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : show employee having highest salary in each department
+
+Sub Queries
+: How are employees linked to departments? Is there a department_id in the employees table?
+
+
+
+***************************************************************
+
+User Question : How are employees linked to departments?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+

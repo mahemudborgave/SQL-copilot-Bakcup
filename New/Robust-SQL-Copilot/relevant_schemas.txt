@@ -1,0 +1,2750 @@
+User Question : tell me students available
+
+Sub Queries
+: Which table contains student information?
+	What columns are available in the student table?
+
+Database Name: studentdb  
+    Table Name: students  
+    Table Description: The 'students' table stores information about students enrolled in the educational institution, including their personal details and contact information.
+
+    To answer user's question, the following columns from the `students` table are relevant:
+
+    1. student_id : Unique identifier for each student. This serves as the primary key for the table.
+    2. first_name : The first name of the student.
+    3. last_name : The last name of the student.
+    4. email : Email address of the student, used for communication and notifications.
+    5. phone : Contact phone number of the student.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: students
+Related Tables:
+  attendance:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  enrollments:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+
+```
+Database Name: studentdb  
+Table Name: courses  
+Table Description: This table stores information about the courses offered in the educational institution, including course identifiers, names, and credit values.
+
+To answer user's question, the following columns from the `courses` table are relevant:
+
+1. course_id : The unique identifier for each course. This serves as the primary key for the table.
+2. course_name : The name of the course. This provides a human-readable title for the course.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: courses
+Related Tables:
+  attendance:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  enrollments:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+
+Database Name: studentdb  
+    Table Name: enrollments  
+    Table Description: The enrollments table records the enrollment details of students in various courses, capturing essential information regarding which student is enrolled in which course and when the enrollment occurred.
+
+    To answer user's question, the following columns from the enrollments table are relevant:
+
+    1. student_id : The identifier for the student enrolled in a course. This acts as a foreign key referencing the students table.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: enrollments
+Related Tables:
+  students:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  courses:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  grades:
+    Explicit References (Foreign Keys):
+      - enrollment_id → enrollment_id
+  attendance:
+    Possible References (Matching Columns):
+      - student_id ≈ student_id
+      - course_id ≈ course_id
+
+Database Name: studentdb  
+    Table Name: attendance  
+    Table Description: The attendance table records the attendance status of students in various courses on specific dates.
+
+    To answer user's question, the following columns from the attendance table are relevant:
+
+    1. student_id : The identifier for the student whose attendance is being recorded.
+    2. status : The attendance status for the student on the given date, which could include values such as 'present', 'absent', 'late', etc.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: attendance
+Related Tables:
+  students:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  courses:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  enrollments:
+    Possible References (Matching Columns):
+      - student_id ≈ student_id
+      - course_id ≈ course_id
+
+***************************************************************
+
+User Question : visualize the entire database
+
+Sub Queries
+: What data is available in the students table?
+	What data is available in the courses table?
+	What data is available in the enrollments table?
+	What data is available in the attendance table?
+
+Database Name: studentdb  
+Table Name: students  
+Table Description: The 'students' table stores information about students enrolled in the educational institution, including their personal details and contact information.
+
+To answer the user's question, the following columns from the `students` table are relevant:
+
+1. student_id : Unique identifier for each student. This serves as the primary key for the table.
+2. first_name : The first name of the student.
+3. last_name : The last name of the student.
+4. dob : Date of birth of the student, used for age calculation and demographic analysis.
+5. gender : Gender of the student, which can be used for demographic reporting.
+6. email : Email address of the student, used for communication and notifications.
+7. phone : Contact phone number of the student.
+8. created_at : Timestamp indicating when the record was created. Defaults to the current timestamp.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: students
+Related Tables:
+  attendance:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  enrollments:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+
+```
+Database Name: studentdb  
+Table Name: enrollments  
+Table Description: The enrollments table records the enrollment details of students in various courses, capturing essential information regarding which student is enrolled in which course and when the enrollment occurred.
+
+To answer user's question, the following columns from the enrollments table are relevant:
+
+1. enrollment_id : A unique identifier for each enrollment record. This serves as the primary key for the table.
+2. student_id : The identifier for the student enrolled in a course. This acts as a foreign key referencing the students table.
+3. course_id : The identifier for the course in which the student is enrolled. This acts as a foreign key referencing the courses table.
+4. enrollment_date : The date when the enrollment took place. Defaults to the current date (curdate()).
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: enrollments
+Related Tables:
+  students:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  courses:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  grades:
+    Explicit References (Foreign Keys):
+      - enrollment_id → enrollment_id
+  attendance:
+    Possible References (Matching Columns):
+      - student_id ≈ student_id
+      - course_id ≈ course_id
+
+Database Name: studentdb  
+Table Name: courses  
+Table Description: This table stores information about the courses offered in the educational institution, including course identifiers, names, and credit values.
+
+To answer the user's question, the following columns from the `courses` table are relevant:
+
+1. course_id : The unique identifier for each course. This serves as the primary key for the table.
+2. course_name : The name of the course. This provides a human-readable title for the course.
+3. credits : The number of credits awarded upon successful completion of the course. This is important for academic progression.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: courses
+Related Tables:
+  attendance:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  enrollments:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+
+Database Name: studentdb  
+Table Name: attendance  
+Table Description: The attendance table records the attendance status of students in various courses on specific dates.
+
+To answer user's question, the following columns from the `attendance` table are relevant:
+
+1. attendance_id : A unique identifier for each attendance record. This serves as the primary key for the table.
+2. student_id : The identifier for the student whose attendance is being recorded. This column references the 'student_id' in the 'students' table.
+3. course_id : The identifier for the course in which the attendance is being recorded. This column references the 'course_id' in the 'courses' table.
+4. attendance_date : The date when the attendance is recorded. This helps in tracking attendance over time.
+5. status : The attendance status for the student on the given date, which could include values such as 'present', 'absent', 'late', etc.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: studentdb
+Table: attendance
+Related Tables:
+  students:
+    Explicit References (Foreign Keys):
+      - student_id → student_id
+  courses:
+    Explicit References (Foreign Keys):
+      - course_id → course_id
+  enrollments:
+    Possible References (Matching Columns):
+      - student_id ≈ student_id
+      - course_id ≈ course_id
+
+***************************************************************
+
+User Question : return names of tables u have
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : What tables are available in RockwellDB?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : tell me about rockwell database
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Tell me name of database
+
+Sub Queries
+: What are the names of the databases available?
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_name : The name of the machine. This is used for easy identification and reference.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: Operators  
+    Table Description: The Operators table stores information about operators who are responsible for various tasks within the system. It includes their unique identifiers, names, and shift details.
+
+    To answer user's question, the following columns from the `Operators` table are relevant:
+
+    1. operator_name : The name of the operator. This field allows for the identification of operators by their names.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Why is our company facing too much loss issue?
+
+Sub Queries
+: What are the main reasons for machine downtimes?
+	Are there any financial records related to losses?
+	What is the operational efficiency of the machines?
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing details such as duration, reason, and the specific machine affected.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. start_time : The timestamp indicating when the downtime started.
+    2. end_time : The timestamp indicating when the downtime ended.
+    3. reason : A textual description of the reason for the machine downtime.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table captures real-time sensor data from machines, including temperature and vibration metrics. It is essential for monitoring machine performance and diagnosing potential issues.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. timestamp : The date and time when the sensor data was recorded. This is crucial for time-series analysis and monitoring trends over time.
+    2. temperature : The temperature reading from the sensor, measured in degrees. This data is vital for assessing machine health and operational efficiency.
+    3. vibration : The vibration level recorded by the sensor. High vibration levels can indicate mechanical issues, making this data important for predictive maintenance.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: QualityChecks  
+    Table Description: The QualityChecks table records the results of quality inspections for production orders, tracking defects and pass/fail status.
+
+    To answer user's question, the following columns from the QualityChecks table are relevant:
+
+    1. defects : Count of defects identified during the quality check. This helps in assessing the quality of the production run.
+    2. passed : Indicates whether the quality check passed (1) or failed (0). This binary value is crucial for determining the next steps in the production process.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: QualityChecks
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about operators who are responsible for various tasks within the system, including their unique identifiers, names, and shift details.
+
+To answer the user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring that each entry is distinct.
+2. operator_name : The name of the operator. This field allows for the identification of operators by their names.
+3. shift : The shift during which the operator works. This can be used to schedule and manage operators based on their assigned shifts.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine, which helps trace specific machines associated with operational losses.
+    2. machine_name : The name of the machine, which aids in identifying which machines may be underperforming or causing issues.
+    3. machine_type : The type or category of the machine, useful for analyzing if certain types of machines are more prone to issues leading to losses.
+    4. location : The physical location of the machine, important for understanding if certain areas are experiencing more operational problems.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table tracks the details of production orders, including the products being manufactured, the machines used, and the operators responsible for the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. order_id : A unique identifier for each production order. This serves as the primary key for the table.
+    2. product_name : The name of the product being produced in the order.
+    3. start_time : The timestamp indicating when the production order started.
+    4. end_time : The timestamp indicating when the production order was completed.
+    5. quantity : The total quantity of products produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+***************************************************************
+
+User Question : Why my company facing loss
+
+Sub Queries
+: What are the sales figures for the last few months?
+	What are the expenses incurred by the company in the same period?
+	Are there any trends in customer behavior or market conditions?
+	What is the inventory status and turnover rate?
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table captures real-time sensor data from machines, including temperature and vibration metrics. It is essential for monitoring machine performance and diagnosing potential issues.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. timestamp : The date and time when the sensor data was recorded. This is crucial for time-series analysis and monitoring trends over time.
+    2. temperature : The temperature reading from the sensor, measured in degrees. This data is vital for assessing machine health and operational efficiency.
+    3. vibration : The vibration level recorded by the sensor. High vibration levels can indicate mechanical issues, making this data important for predictive maintenance.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table tracks the details of production orders, including the products being manufactured, the machines used, and the operators responsible for the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. order_id : A unique identifier for each production order. This serves as the primary key for the table.
+    2. product_name : The name of the product being produced in the order.
+    3. start_time : The timestamp indicating when the production order started.
+    4. end_time : The timestamp indicating when the production order was completed.
+    5. quantity : The total quantity of products produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: QualityChecks  
+    Table Description: The QualityChecks table records the results of quality inspections for production orders, tracking defects and pass/fail status.
+
+    To answer user's question, the following columns from the QualityChecks table are relevant:
+
+    1. defects : Count of defects identified during the quality check. This helps in assessing the quality of the production run.
+    2. passed : Indicates whether the quality check passed (1) or failed (0). This binary value is crucial for determining the next steps in the production process.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: QualityChecks
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about operators who are responsible for various tasks within the system. It includes their unique identifiers, names, and shift details.
+
+To answer the user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring that each entry is distinct.
+2. operator_name : The name of the operator. This field allows for the identification of operators by their names.
+3. shift : The shift during which the operator works. This can be used to schedule and manage operators based on their assigned shifts.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine. This serves as the primary key for the table.
+    2. machine_name : The name of the machine. This is used for easy identification and reference.
+    3. machine_type : The type or category of the machine, which helps in classifying machines based on their functionality.
+    4. location : The physical location of the machine within the facility. This is important for maintenance and operational tracking.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing details such as duration, reason, and the specific machine affected.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. reason : A textual description of the reason for the machine downtime.
+    2. start_time : The timestamp indicating when the downtime started.
+    3. end_time : The timestamp indicating when the downtime ended.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+***************************************************************
+
+User Question : What are the expenses incurred by the company in the same period?
+
+Sub Queries
+: What are the relevant tables that contain expense information?
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This serves as the primary key for the table.
+2. machine_name : The name of the machine. This is used for easy identification and reference.
+3. machine_type : The type or category of the machine, which helps in classifying machines based on their functionality.
+4. location : The physical location of the machine within the facility. This is important for maintenance and operational tracking.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about operators who are responsible for various tasks within the system, including their unique identifiers, names, and shift details.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring that each entry is distinct.
+2. operator_name : The name of the operator. This field allows for the identification of operators by their names.
+3. shift : The shift during which the operator works. This can be used to schedule and manage operators based on their assigned shifts.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : What is the name of the database I have access to?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Do I have access to Rockwell DB?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Fetch all the tables information from Rockwell DB
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Which machine is having the highest downtime?
+
+Sub Queries
+: Which table contains machine information?
+	Which table contains downtime records?
+	What columns are relevant for identifying downtime and machines?
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+    2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing various metrics essential for monitoring machine health and performance over time.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, essential for tracking changes in machine performance over time.
+    3. vibration : The recorded vibration level from the sensor, which may indicate potential mechanical issues that could contribute to downtime.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. start_time : The timestamp indicating when the downtime event started. This is crucial for calculating the duration of the downtime.
+    2. end_time : The timestamp indicating when the downtime event ended. This is used in conjunction with start_time to determine the total downtime duration.
+    3. machine_id : Identifier for the machine that experienced downtime. This column connects to the Machines table, allowing for tracking of downtime by specific machines.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. machine_id : Identifier for the machine used in the production order. This column is essential to identify which machine is associated with each production order.
+    2. start_time : Timestamp indicating when the production order started. This column helps in determining the start of the production period.
+    3. end_time : Timestamp indicating when the production order was completed. This column helps in determining the end of the production period.
+
+
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+""
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+2. defects : Number of defects identified during the quality check. This metric is crucial for assessing the quality of production outputs.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+***************************************************************
+
+User Question : Return me which machine having highest downtime from last month
+
+Sub Queries
+: Which table contains machine downtime records?
+	What columns are available for downtime and machine identification?
+	Is there a date column to filter records from last month?
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. machine_id : Identifier for the machine that experienced downtime. This column connects to the Machines table, allowing for tracking of downtime by specific machines.
+    2. start_time : The timestamp indicating when the downtime event started. This is crucial for calculating the duration of the downtime.
+    3. end_time : The timestamp indicating when the downtime event ended. This is used in conjunction with start_time to determine the total downtime duration.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing various metrics crucial for monitoring machine health and performance over time.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for identification of which machine the sensor data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, essential for tracking changes in machine performance over the last month.
+    3. vibration : The recorded vibration level from the sensor, which may indicate potential mechanical issues contributing to downtime.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the `Machines` table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table and is necessary to identify which machine has the highest downtime.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner, which is important when presenting the machine with the highest downtime.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. machine_id : Identifier for the machine used in the production order.
+    2. start_time : Timestamp indicating when the production order started.
+    3. end_time : Timestamp indicating when the production order was completed.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+2. defects : Number of defects identified during the quality check. This metric is crucial for assessing the quality of production outputs.
+3. passed : Indicator of whether the quality check was passed (1) or failed (0). This binary outcome is essential for quality control processes.
+
+### Here is the details on how this table connected to other tables
+:
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+3. shift : The shift assigned to the operator (e.g., 'morning', 'evening', 'night'). This information is crucial for scheduling and operational planning.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Which operator completed the most production orders last week?
+
+Sub Queries
+: Which table contains production order records?
+	What columns are available for operator identification and production order completion?
+	Is there a date column to filter records from last week?
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. operator_id : Identifier for the operator who is responsible for the production order. This is essential to identify which operator completed the orders.
+    2. start_time : Timestamp indicating when the production order started. This will help filter the orders completed last week.
+    3. end_time : Timestamp indicating when the production order was completed. This will also help in determining which orders were completed last week.
+    4. order_id : Unique identifier for each production order. This is necessary to count the number of orders completed by each operator.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+2. passed : Indicator of whether the quality check was passed (1) or failed (0). This binary outcome is essential for quality control processes.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+Database Name: rockwelldb  
+    Table Name: Operators  
+    Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+    To answer user's question, the following columns from the `Operators` table are relevant:
+
+    1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+    2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+    3. shift : The shift assigned to the operator (e.g., 'morning', 'evening', 'night'). This information is crucial for scheduling and operational planning.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+```
+"" 
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+```
+Database Name: rockwelldb  
+Table Name: MachineSensors  
+Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing various metrics such as temperature and vibration, which are crucial for monitoring machine health and performance.
+
+To answer user's question, the following columns from the MachineSensors table are relevant:
+
+1. timestamp : The date and time when the sensor data was recorded. This is essential for tracking changes in machine performance over time.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+***************************************************************
+
+User Question : Show machines with highest vibration before downtime events
+
+Sub Queries
+: Which table contains vibration records?
+	What columns are available for machine identification and vibration levels?
+	How can I link vibration records to downtime events?
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics such as vibration that are crucial for monitoring machine health and performance.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for identification of which machine the vibration data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, essential for tracking changes in vibration levels over time.
+    3. vibration : The recorded vibration level from the sensor, which is critical for identifying machines with high vibration that may precede downtime events.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the `MachineDowntime` table are relevant:
+
+    1. machine_id : Identifier for the machine that experienced downtime. This column connects to the Machines table, allowing for tracking of downtime by specific machines.
+    2. start_time : The timestamp indicating when the downtime event started. This is crucial for calculating the timing of the vibration data relative to downtime events.
+    3. end_time : The timestamp indicating when the downtime event ended. This is used to establish the timeframe during which the vibration data should be considered before the downtime event.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine, necessary to distinguish between different machines.
+2. machine_name : The name of the machine, which helps in identifying the machine in a user-friendly manner.
+3. machine_type : The type of machine, which may be relevant for understanding the context of vibration levels.
+4. location : The physical location of the machine, which could be important for operational analysis related to downtime events.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. machine_id : Identifier for the machine used in the production order. This column helps identify which machines are associated with production orders.
+    2. start_time : Timestamp indicating when the production order started. This can be used to correlate with the timing of downtime events.
+    3. end_time : Timestamp indicating when the production order was completed. This can also help in understanding the timeline of production relative to downtime events.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. qc_id : Unique identifier for each quality check record. This serves as the primary key for the table.
+2. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+3. defects : Number of defects identified during the quality check. This metric is crucial for assessing the quality of production outputs.
+4. passed : Indicator of whether the quality check was passed (1) or failed (0). This binary outcome is essential for quality control processes.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Which orders had the most defects and failed QC?
+
+Sub Queries
+: Which table contains quality check records?
+	What columns are available for order identification and defect counts?
+	Is there a status column indicating whether the quality check passed or failed?
+
+Database Name: rockwelldb  
+    Table Name: QualityChecks  
+    Table Description: The QualityChecks table stores information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+    To answer user's question, the following columns from the QualityChecks table are relevant:
+
+    1. order_id : Identifier for the production order associated with this quality check, allowing tracking of quality checks per order.
+    2. defects : Number of defects identified during the quality check, crucial for assessing the quality of production outputs.
+    3. passed : Indicator of whether the quality check was passed (1) or failed (0), essential for quality control processes.
+
+### Here is the details on how this table connected to other tables
+:
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. reason : A brief description of the reason for the downtime. This helps in identifying patterns and causes of machine failures.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. order_id : Unique identifier for each production order. This is the primary key of the table.
+    2. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+```
+Database Name: rockwelldb  
+Table Name: MachineSensors  
+Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics such as temperature and vibration, which are crucial for monitoring machine health and performance.
+
+To answer user's question, the following columns from the MachineSensors table are relevant:
+
+1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+2. timestamp : The date and time when the sensor data was recorded, essential for tracking changes in machine performance over time.
+3. temperature : The recorded temperature from the sensor, important for assessing the operational state of the machine.
+4. vibration : The recorded vibration level from the sensor, where high levels may indicate potential mechanical issues.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+3. machine_type : The type of machine (e.g., CNC, Lathe, etc.). This column helps categorize machines based on their type.
+4. location : The physical location of the machine within the organization. This information is crucial for operational logistics.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+***************************************************************
+
+User Question : Investigate reasons for high defects in production orders.
+
+Sub Queries
+: What are the common reasons for machine downtime?
+	What machines were used for these production orders?
+	Were there any quality issues reported in the machines used for these orders?
+	What were the operational conditions during the production of these orders?
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. reason : A brief description of the reason for the downtime. This helps in identifying patterns and causes of machine failures.
+    2. start_time : The timestamp indicating when the downtime event started. This is crucial for understanding when issues occurred.
+    3. end_time : The timestamp indicating when the downtime event ended. This is used to calculate the total downtime duration, which can correlate with production defects.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics such as temperature and vibration, which are crucial for monitoring machine health and performance.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. temperature : The recorded temperature from the sensor. This metric is important for assessing the operational state of the machine.
+    2. vibration : The recorded vibration level from the sensor. High vibration levels may indicate potential mechanical issues.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. order_id : Unique identifier for each production order. This is the primary key of the table.
+    2. product_name : Name of the product being produced in the order.
+    3. machine_id : Identifier for the machine used in the production order.
+    4. operator_id : Identifier for the operator who is responsible for the production order.
+    5. start_time : Timestamp indicating when the production order started.
+    6. end_time : Timestamp indicating when the production order was completed.
+    7. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: QualityChecks  
+    Table Description: The QualityChecks table stores information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+    To answer user's question, the following columns from the QualityChecks table are relevant:
+
+    1. order_id : Identifier for the production order associated with this quality check, allowing tracking of quality checks per order.
+    2. defects : Number of defects identified during the quality check, crucial for assessing the quality of production outputs.
+    3. passed : Indicator of whether the quality check was passed (1) or failed (0), essential for quality control processes.
+
+### Here is the details on how this table connected to other tables
+:
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location. This information can help identify which machines may be associated with high defect rates in production orders.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine, which can help trace defects back to specific machines.
+    2. machine_name : The name of the machine, useful for identifying and discussing specific machines in relation to defects.
+    3. machine_type : The type of machine, which can help categorize and analyze defect rates by machine type.
+    4. location : The physical location of the machine, which can be important for understanding if certain locations are more prone to defects.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: Operators  
+    Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+    To answer user's question, the following columns from the Operators table are relevant:
+
+    1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+    2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+    3. shift : The shift assigned to the operator (e.g., 'morning', 'evening', 'night'). This information is crucial for scheduling and operational planning.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Show me the total number of products manufactured by each machine in 2025.
+
+Sub Queries
+: Which table contains production order records?
+	What columns are available for machine identification and product quantities?
+	Is there a date column to filter records for the year 2025?
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. start_time : Timestamp indicating when the production order started.
+    2. machine_id : Identifier for the machine used in the production order.
+    3. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+    2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics crucial for monitoring machine health and performance over time.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, which is essential for filtering the data to the year 2025.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the `MachineDowntime` table are relevant:
+
+    1. machine_id : Identifier for the machine that experienced downtime. This column connects to the Machines table, allowing for tracking of downtime by specific machines.
+    2. start_time : The timestamp indicating when the downtime event started. This is crucial for filtering records within the year 2025.
+    3. end_time : The timestamp indicating when the downtime event ended. This is used in conjunction with start_time to determine the total downtime duration and to filter records within the year 2025.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Show me the total number of products manufactured by each machine in 2025.
+
+Sub Queries
+: Which table contains information about products manufactured?
+	Which table contains information about machines?
+	What columns are relevant to identify the machine and the number of products manufactured?
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. start_time : Timestamp indicating when the production order started.
+    2. machine_id : Identifier for the machine used in the production order.
+    3. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table stores information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+Database Name: rockwelldb  
+    Table Name: Machines  
+    Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+    To answer user's question, the following columns from the Machines table are relevant:
+
+    1. machine_id : A unique identifier for each machine, which is essential for aggregating data related to product manufacturing by each machine.
+    2. machine_name : The name of the machine, which helps in identifying the machine in a user-friendly manner when displaying results.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics such as temperature and vibration, which are crucial for monitoring machine health and performance over time.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, essential for filtering the data to the year 2025.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+    1. machine_id : Identifier for the machine that experienced downtime. This column connects to the Machines table, allowing for tracking of downtime by specific machines.
+    2. start_time : The timestamp indicating when the downtime event started. This is crucial for filtering records by the year 2025.
+    3. end_time : The timestamp indicating when the downtime event ended. This can also be used in conjunction with start_time to determine the timeframe of downtime events in 2025.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : What was the total production output for each month in 2024 and 2025, and how do they compare?
+
+Sub Queries
+: Which table contains production output data?
+	What columns are available in the production output table?
+	Which column contains the date of production output?
+	Which column contains the production output values?
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. start_time : Timestamp indicating when the production order started.
+    2. end_time : Timestamp indicating when the production order was completed.
+    3. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+2. defects : Number of defects identified during the quality check. This metric is crucial for assessing the quality of production outputs.
+3. passed : Indicator of whether the quality check was passed (1) or failed (0). This binary outcome is essential for quality control processes.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+```
+Database Name: rockwelldb  
+Table Name: MachineSensors  
+Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics such as temperature and vibration important for monitoring machine health and performance.
+
+To answer user's question, the following columns from the MachineSensors table are relevant:
+
+1. timestamp : The date and time when the sensor data was recorded. This is essential for tracking changes in machine performance over time.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+3. machine_type : The type of machine (e.g., CNC, Lathe, etc.). This column helps categorize machines based on their type.
+4. location : The physical location of the machine within the organization. This information is crucial for operational logistics.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+Table Name: MachineDowntime  
+Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+1. start_time : The timestamp indicating when the downtime event started. This is crucial for determining the month of the production output.
+2. end_time : The timestamp indicating when the downtime event ended. This is used to calculate the duration of downtime and can help in understanding production impacts over time.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+3. shift : The shift assigned to the operator (e.g., 'morning', 'evening', 'night'). This information is crucial for scheduling and operational planning.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+***************************************************************
+
+User Question : Which operators handled orders that failed quality checks the most, and how many defects were recorded?
+
+Sub Queries
+: Which table contains operator information?
+	Which table contains quality check information?
+	What columns in the Operators table are relevant for identifying operators?
+	What columns in the QualityChecks table indicate defects and whether the order passed or failed?
+	How can I link the Operators table with the QualityChecks table?
+
+Database Name: rockwelldb  
+    Table Name: Operators  
+    Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+    To answer user's question, the following columns from the `Operators` table are relevant:
+
+    1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+    2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. operator_id : Identifier for the operator who is responsible for the production order.
+    2. order_id : Unique identifier for each production order. This is the primary key of the table.
+    3. quantity : Total quantity of the product produced in this order.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: QualityChecks  
+    Table Description: The QualityChecks table stores information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+    To answer user's question, the following columns from the QualityChecks table are relevant:
+
+    1. order_id : Identifier for the production order associated with this quality check, allowing tracking of quality checks per order.
+    2. defects : Number of defects identified during the quality check, crucial for assessing the quality of production outputs.
+    3. passed : Indicator of whether the quality check was passed (1) or failed (0), essential for identifying failed checks.
+
+### Here is the details on how this table connected to other tables
+:
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+3. machine_type : The type of machine (e.g., CNC, Lathe, etc.). This column helps categorize machines based on their type.
+4. location : The physical location of the machine within the organization. This information is crucial for operational logistics.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: MachineSensors  
+Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing various metrics such as temperature and vibration, which are crucial for monitoring machine health and performance.
+
+To answer user's question, the following columns from the MachineSensors table are relevant:
+
+1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+2. timestamp : The date and time when the sensor data was recorded, which is essential for tracking changes in machine performance over time.
+3. temperature : The recorded temperature from the sensor, important for assessing the operational state of the machine.
+4. vibration : The recorded vibration level from the sensor, which may indicate potential mechanical issues.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: MachineDowntime  
+Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+To answer user's question, the following columns from the MachineDowntime table are relevant:
+
+1. reason : A brief description of the reason for the downtime. This helps in identifying patterns and causes of machine failures.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+***************************************************************
+
+User Question : Which machine had the most downtime in 2025, and what were the top three reasons for failure?
+
+Sub Queries
+: Which table contains machine downtime information?
+	What columns in the MachineDowntime table indicate downtime duration and reasons?
+	Which table contains machine information?
+	What columns in the Machines table are relevant for identifying the machines?
+
+Database Name: rockwelldb  
+    Table Name: MachineDowntime  
+    Table Description: This table records instances of machine downtime, capturing essential details about each event to facilitate analysis and reporting.
+
+    To answer user's question, the following columns from the `MachineDowntime` table are relevant:
+
+    1. machine_id : Identifier for the machine that experienced downtime, necessary to determine which machine had the most downtime.
+    2. start_time : The timestamp indicating when the downtime event started, useful for analyzing downtime duration.
+    3. end_time : The timestamp indicating when the downtime event ended, used in conjunction with start_time to calculate total downtime duration.
+    4. reason : A brief description of the reason for the downtime, essential for identifying the top reasons for machine failures.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineDowntime
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+
+```
+Database Name: rockwelldb  
+Table Name: Machines  
+Table Description: The Machines table stores information about various machines used within the organization, including their identification, type, and location.
+
+To answer user's question, the following columns from the Machines table are relevant:
+
+1. machine_id : A unique identifier for each machine. This column serves as the primary key for the table.
+2. machine_name : The name of the machine. This column is used for identifying the machine in a user-friendly manner.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Machines
+Related Tables:
+  MachineDowntime:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineSensors:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+
+Database Name: rockwelldb  
+    Table Name: MachineSensors  
+    Table Description: The MachineSensors table is designed to store sensor data related to machines, capturing metrics crucial for monitoring machine health and performance.
+
+    To answer user's question, the following columns from the MachineSensors table are relevant:
+
+    1. machine_id : This column references the machine associated with the sensor data, allowing for the identification of which machine the sensor data pertains to.
+    2. timestamp : The date and time when the sensor data was recorded, essential for tracking changes in machine performance over time.
+    3. vibration : The recorded vibration level from the sensor, which may indicate potential mechanical issues contributing to downtime.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: MachineSensors
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+  ProductionOrders:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+Database Name: rockwelldb  
+    Table Name: ProductionOrders  
+    Table Description: The ProductionOrders table stores information about production orders, including details about the products being manufactured, the machines used, operators assigned, and the timing of the production process.
+
+    To answer user's question, the following columns from the ProductionOrders table are relevant:
+
+    1. machine_id : Identifier for the machine used in the production order.
+    2. start_time : Timestamp indicating when the production order started.
+    3. end_time : Timestamp indicating when the production order was completed.
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: ProductionOrders
+Related Tables:
+  Machines:
+    Explicit References (Foreign Keys):
+      - machine_id → machine_id
+  Operators:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+  QualityChecks:
+    Explicit References (Foreign Keys):
+      - order_id → order_id
+  MachineDowntime:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+      - start_time ≈ start_time
+      - end_time ≈ end_time
+  MachineSensors:
+    Possible References (Matching Columns):
+      - machine_id ≈ machine_id
+
+```
+Database Name: rockwelldb  
+Table Name: Operators  
+Table Description: The Operators table stores information about the operators who manage various processes within the organization.
+
+To answer user's question, the following columns from the Operators table are relevant:
+
+1. operator_id : A unique identifier for each operator. This serves as the primary key for the table, ensuring each entry is distinct.
+2. operator_name : The name of the operator. This column holds the full name of the operator for identification purposes.
+3. shift : The shift assigned to the operator (e.g., 'morning', 'evening', 'night'). This information is crucial for scheduling and operational planning.
+```
+
+### Here is the details on how this table connected to other tables
+: Database: def
+Table Schema: rockwelldb
+Table: Operators
+Related Tables:
+  ProductionOrders:
+    Explicit References (Foreign Keys):
+      - operator_id → operator_id
+
+```
+Database Name: rockwelldb  
+Table Name: QualityChecks  
+Table Description: The QualityChecks table is designed to store information regarding the quality assessment of production orders, including the number of defects found and whether the order passed the quality check.
+
+To answer user's question, the following columns from the QualityChecks table are relevant:
+
+1. order_id : Identifier for the production order associated with this quality check. This column links to the ProductionOrders table, allowing tracking of quality checks per order.
+2. defects : Number of defects identified during the quality check. This metric is crucial for assessing the quality of production outputs.
+3. passed : Indicator of whether the quality check was passed (1) or failed (0). This binary outcome is essential for quality control processes.
+```
+
+### Here is the details on how this table connected to other tables
+:
+
+***************************************************************
+
+User Question : What databases are present?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : rockwell
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Tell information about the MySQL database with the given connection details.
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Which databases do you have access to?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : show databases
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Retrieve information about the 'rockwelldb' database.
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : give summary of all data I currently have
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : give summary of all data u currently have
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : What insights do you want to explore?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : What insights do you want to explore?
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : What is the total number of employees present?
+
+Sub Queries
+: Which table contains employee information?
+	Which column contains the employee count or status?
+
+
+
+***************************************************************
+
+User Question : Show database summary
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Show database summary
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : show databases
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : show data from qdrant indexing
+
+Sub Queries
+: What columns are available in the qdrant indexing table?
+	What specific data does the user want to see from the qdrant indexing table?
+
+
+
+***************************************************************
+
+User Question : What tables are available in the database?
+
+Sub Queries
+: List all available tables in the database.
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary, and employee count?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary, and employee count?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : List all projects along with their department names, budgets, and timelines.
+
+Sub Queries
+: Which table contains project details including department names, budgets, and timelines?
+
+
+
+***************************************************************
+
+User Question : Show each department along with the total number of employees and total salary.
+
+Sub Queries
+: Which table contains employee details including department and salary?
+	Which table contains department information?
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary, and employee count?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : Show each department along with the total number of employees and total salary.
+
+Sub Queries
+: Which table contains employee details including department and salary?
+	Which table contains department information?
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary, and employee count?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : List all projects along with their department names, budgets, and timelines.
+
+Sub Queries
+: Which table contains project details including department, budget, and timeline?
+	Which table contains department names?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department details?
+	What are the relationships between the employee and department tables?
+
+
+
+***************************************************************
+
+User Question : Identify the relationship between employees and departments.
+
+Sub Queries
+: Is there a table that links employees to departments?
+	What are the relationships between the employee and department tables?
+
+
+
+***************************************************************
+
+User Question : Identify the relationship between employees and departments.
+
+Sub Queries
+: What other tables are available that might connect employees to departments?
+	Are there any foreign key relationships that link employees to departments?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets
+
+Sub Queries
+: Which table contains employee details?
+	Which table contains department details?
+	What are the relationships between the employee and department tables?
+
+
+
+***************************************************************
+
+User Question : Show the list of projects and the employees assigned to each project.
+
+Sub Queries
+: Which table contains project details?
+	Which table links employees to projects?
+	What are the relationships between the projects and employees tables?
+
+
+
+***************************************************************
+
+User Question : show all record form employee table
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: What columns are available in the employee table?
+	What columns are available in the department table?
+	How are the employee and department tables related?
+
+
+
+***************************************************************
+
+User Question : Show all employees along with their department names and department budgets.
+
+Sub Queries
+: Which table contains employee information?
+	Which table contains department names?
+	Which table contains department budgets?
+	What are the relationships between these tables?
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee information?
+	Which column contains the department identifiers?
+	Which column contains employee salaries?
+	Which table contains departmental budget information?
+	Which column contains the budget details for each department?
+
+
+
+***************************************************************
+
+User Question : Please provide the output from the GetRelavantTables tool so I can proceed with the next steps.
+
+Sub Queries
+: 
+
+
+
+***************************************************************
+
+User Question : Show me each department with the total number of employees, their average salary, and the department’s total budget.
+
+Sub Queries
+: Which table contains employee details including department, salary?
+	Which table contains department budget information?
+
+
+
+***************************************************************
+
+User Question : List all projects along with their department names, budgets, and timelines.
+
+Sub Queries
+: Which table contains project details including department, budget, and timeline?
+	Which table contains department names?
+
+
+
+***************************************************************
+
